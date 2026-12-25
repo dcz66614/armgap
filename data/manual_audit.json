@@ -1,0 +1,438 @@
+{
+ "annotator": "single annotator (construction agent field recheck; revision agent semantic reclassification 2026-12-24), disclosed",
+ "seed_truly_unresolved": 7602,
+ "seed_separate": 7603,
+ "truly_unresolved": {
+  "n": 40,
+  "correct": 40,
+  "cases": [
+   {
+    "name": "centos/postgresql-10-centos8",
+    "rank": 606,
+    "stratum": 2,
+    "verdict": "correct",
+    "reason": "centos/postgresql-10-centos8 (rank 606): latest platforms ['linux/amd64']; full tag table (4/4) contains no linux/arm64 image under any tag name; repo last updated 2020-08-21, pull_count 61982909.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "CentOS PostgreSQL 10 image untouched since 2020; only 4 tags, none arm-named. A stale amd64-only database image, correctly in the gap.",
+    "artefact_flag": false
+   },
+   {
+    "name": "philipssoftware/sonar-scanner",
+    "rank": 11082,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "philipssoftware/sonar-scanner (rank 11082): latest platforms ['linux/amd64']; full tag table (56/56) contains no linux/arm64 image under any tag name; repo last updated 2023-11-30, pull_count 122871.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Sonar scanner CI image, 56 tags checked in full; version tags only, no arm64 anywhere. Ordinary amd64-only tooling image.",
+    "artefact_flag": false
+   },
+   {
+    "name": "oracleinanutshell/oracle-xe-11g",
+    "rank": 3593,
+    "stratum": 3,
+    "verdict": "correct",
+    "reason": "oracleinanutshell/oracle-xe-11g (rank 3593): latest platforms ['linux/amd64']; full tag table (2/2) contains no linux/arm64 image under any tag name; repo last updated 2019-02-15, pull_count 2090020.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Oracle XE 11g repack from 2019 with just latest+1.0.0; Oracle XE of that era had no arm64 build. Correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "pingcap/debug-launcher",
+    "rank": 7412,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "pingcap/debug-launcher (rank 7412): latest platforms ['linux/amd64']; full tag table (97/97) contains no linux/arm64 image under any tag name; repo last updated 2023-11-10, pull_count 360974.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "PingCAP debug launcher, 97 tags, latest itself from 2020; no arm64 tag in the full table. Correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "kylemanna/openvpn",
+    "rank": 81,
+    "stratum": 1,
+    "verdict": "correct",
+    "reason": "kylemanna/openvpn (rank 81): latest platforms ['linux/amd64']; full tag table (5/5) contains no linux/arm64 image under any tag name; repo last updated 2020-12-16, pull_count 1207109818.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Census-tier OpenVPN image (rank 81, >1.2B pulls), 5 tags, frozen in 2020 before multi-arch became routine. Head-tier gap is real, not a naming artefact.",
+    "artefact_flag": false
+   },
+   {
+    "name": "cilium/cc-grpc-demo",
+    "rank": 7182,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "cilium/cc-grpc-demo (rank 7182): latest platforms ['linux/amd64']; full tag table (4/4) contains no linux/arm64 image under any tag name; repo last updated 2020-07-20, pull_count 394000.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Cilium demo image, latest from 2018, 4 version tags. Demo/legacy amd64-only; correct under the definition.",
+    "artefact_flag": false
+   },
+   {
+    "name": "atlassian/bamboo-server",
+    "rank": 3849,
+    "stratum": 3,
+    "verdict": "correct",
+    "reason": "atlassian/bamboo-server (rank 3849): latest platforms ['linux/amd64']; full tag table (345/345) contains no linux/arm64 image under any tag name; repo last updated 2024-02-09, pull_count 1802232.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Atlassian Bamboo server, full 345-tag table searched, JDK-variant tags only. Vendor server image with no arm64 variant; correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "splatform/eirinix-ssh",
+    "rank": 8522,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "splatform/eirinix-ssh (rank 8522): latest platforms ['linux/amd64']; full tag table (4/4) contains no linux/arm64 image under any tag name; repo last updated 2020-09-08, pull_count 242502.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Small SSH sidecar, 4 tags from 2020, no arm64. Ordinary long-tail amd64-only.",
+    "artefact_flag": false
+   },
+   {
+    "name": "a5huynh/oauth2_proxy",
+    "rank": 1474,
+    "stratum": 3,
+    "verdict": "correct",
+    "reason": "a5huynh/oauth2_proxy (rank 1474): latest platforms ['linux/amd64']; full tag table (5/5) contains no linux/arm64 image under any tag name; repo last updated 2018-09-02, pull_count 13931895.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Pre-rename oauth2_proxy (2018, 5 tags); the project later moved/multi-arched elsewhere, but this repository itself is amd64-only. Correct as measured; successor-repo builds are out of scope and disclosed.",
+    "artefact_flag": false
+   },
+   {
+    "name": "resin/kitra520-golang",
+    "rank": 10483,
+    "stratum": 4,
+    "verdict": "correct_within_searched_tags",
+    "reason": "resin/kitra520-golang (rank 10483): latest linux/amd64-only; newest+oldest 2000 of 11872 tags searched contain no linux/arm64 image at all (any name); middle tags beyond the anonymous 1000-offset cap remain unsearched, disclosed.",
+    "semantic_class": "resin_historical_device_image",
+    "manual_note": "Resin (balena predecessor) Go base for the Kitra520 ARM board, 2019, 11,872 tags, middle-truncated. A device-targeted ARM-era image whose latest metadata reads linux/amd64 -- historical cross-build/QEMU metadata artefact, not evidence a maintainer omitted arm64. Correct under the frozen API-field definition, flagged as artefact.",
+    "artefact_flag": true
+   },
+   {
+    "name": "pennlinc/aslprep_build",
+    "rank": 13947,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "pennlinc/aslprep_build (rank 13947): latest platforms ['linux/amd64']; full tag table (20/20) contains no linux/arm64 image under any tag name; repo last updated 2026-02-10, pull_count 76343.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Neuroimaging build image, 20 tags, no arm64. Scientific-pipeline amd64-only; correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "cyberark/dap-seedfetcher",
+    "rank": 3640,
+    "stratum": 3,
+    "verdict": "correct",
+    "reason": "cyberark/dap-seedfetcher (rank 3640): latest platforms ['linux/amd64']; full tag table (150/150) contains no linux/arm64 image under any tag name; repo last updated 2026-12-03, pull_count 2039858.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Actively updated (Dec 2026) CyberArk seed fetcher, full 150-tag table, still amd64-only. Current, not stale: a genuine present-day gap case.",
+    "artefact_flag": false
+   },
+   {
+    "name": "resin/artik5-alpine-buildpack-deps",
+    "rank": 7711,
+    "stratum": 4,
+    "verdict": "correct_within_searched_tags",
+    "reason": "resin/artik5-alpine-buildpack-deps (rank 7711): latest linux/amd64-only; newest+oldest 2000 of 3773 tags searched contain no linux/arm64 image at all (any name); middle tags beyond the anonymous 1000-offset cap remain unsearched, disclosed.",
+    "semantic_class": "resin_historical_device_image",
+    "manual_note": "Resin Alpine buildpack-deps for Samsung ARTIK 5 (ARM board), 2019, truncated search. Device-image metadata artefact like the other resin cases; flagged, definition-correct.",
+    "artefact_flag": true
+   },
+   {
+    "name": "atlassian/bitbucket-server",
+    "rank": 891,
+    "stratum": 2,
+    "verdict": "correct_within_searched_tags",
+    "reason": "atlassian/bitbucket-server (rank 891): latest linux/amd64-only; newest+oldest 2000 of 2082 tags searched contain no linux/arm64 image at all (any name); middle tags beyond the anonymous 1000-offset cap remain unsearched, disclosed.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Bitbucket Server, 2,082 tags, newest+oldest 2,000 searched (82 middle tags unseen). Vendor amd64-only server image; correct within searched tags, truncation disclosed.",
+    "artefact_flag": false
+   },
+   {
+    "name": "binhex/arch-emby",
+    "rank": 3459,
+    "stratum": 3,
+    "verdict": "correct",
+    "reason": "binhex/arch-emby (rank 3459): latest platforms ['linux/amd64']; full tag table (176/176) contains no linux/arm64 image under any tag name; repo last updated 2026-12-16, pull_count 2295879.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "binhex Emby image updated Dec 2026, 176 tags, amd64-only despite being current. Genuine gap; binhex publishes arch-specific siblings for some apps but none resolves this repository.",
+    "artefact_flag": false
+   },
+   {
+    "name": "library/percona",
+    "rank": 244,
+    "stratum": 2,
+    "verdict": "correct",
+    "reason": "library/percona (rank 244): latest platforms ['linux/amd64']; full tag table (381/381) contains no linux/arm64 image under any tag name; repo last updated 2026-12-18, pull_count 245128472.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "The sole official-library truly-unresolved case (rank 244): latest tag itself dates to 2021 while version tags moved on amd64-only. Correct, and the reason official composition is 0.11% not zero.",
+    "artefact_flag": false
+   },
+   {
+    "name": "pivotalrabbitmq/packagecloud-package-resource",
+    "rank": 1672,
+    "stratum": 3,
+    "verdict": "correct",
+    "reason": "pivotalrabbitmq/packagecloud-package-resource (rank 1672): latest platforms ['linux/amd64']; full tag table (1/1) contains no linux/arm64 image under any tag name; repo last updated 2020-10-21, pull_count 10920428.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Single-tag Concourse resource from 2020. Trivially amd64-only; correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "cloudforet/console",
+    "rank": 14620,
+    "stratum": 4,
+    "verdict": "correct_per_spec_flagged",
+    "reason": "cloudforet/console (rank 14620): latest is linux/amd64-only, but 23 searched tags (e.g. 2.0.dev2) contain linux/arm64 under non-arm64-token names; truly-unresolved is correct under the frozen token rule and this case is counted in the any-tag sensitivity bound.",
+    "semantic_class": "any_tag_arm64_version_tags",
+    "manual_note": "Latest is amd64-only but 23 version tags are multi-arch with linux/arm64. Correct under the frozen arm-token rule, flagged: this is the audit face of the any-tag sensitivity bound (35.56%).",
+    "artefact_flag": false
+   },
+   {
+    "name": "demisto/threatconnect-sdk",
+    "rank": 11379,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "demisto/threatconnect-sdk (rank 11379): latest platforms ['linux/amd64']; full tag table (15/15) contains no linux/arm64 image under any tag name; repo last updated 2023-03-30, pull_count 115273.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Demisto SDK image, latest from 2020, 15 build-number tags, no arm64. Correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "resin/generic-aarch64-node",
+    "rank": 11444,
+    "stratum": 4,
+    "verdict": "correct_within_searched_tags",
+    "reason": "resin/generic-aarch64-node (rank 11444): latest linux/amd64-only; newest+oldest 2000 of 5644 tags searched contain no linux/arm64 image at all (any name); middle tags beyond the anonymous 1000-offset cap remain unsearched, disclosed.",
+    "semantic_class": "resin_historical_device_image",
+    "manual_note": "Repository name literally says generic-aarch64, yet latest metadata reads linux/amd64 (2018-19 Resin Node base, truncated). Clearest metadata artefact in the audit: the image family targeted aarch64 devices. Flagged; counting it as an arm64 omission would be wrong, but the frozen field definition counts it and we do not post-hoc delete it.",
+    "artefact_flag": true
+   },
+   {
+    "name": "frekele/wildfly",
+    "rank": 10764,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "frekele/wildfly (rank 10764): latest platforms ['linux/amd64']; full tag table (151/151) contains no linux/arm64 image under any tag name; repo last updated 2018-06-14, pull_count 132356.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "WildFly image frozen in 2018, 151 tags. Legacy amd64-only; correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "opendatacube/datacube-index",
+    "rank": 3310,
+    "stratum": 3,
+    "verdict": "correct",
+    "reason": "opendatacube/datacube-index (rank 3310): latest platforms ['linux/amd64']; full tag table (98/98) contains no linux/arm64 image under any tag name; repo last updated 2025-11-07, pull_count 2552958.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Open Data Cube index image, updated 2025, 98 tags, amd64-only. Current scientific-stack gap; correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "resin/vab820-quad-node",
+    "rank": 11250,
+    "stratum": 4,
+    "verdict": "correct_within_searched_tags",
+    "reason": "resin/vab820-quad-node (rank 11250): latest linux/amd64-only; newest+oldest 2000 of 3988 tags searched contain no linux/arm64 image at all (any name); middle tags beyond the anonymous 1000-offset cap remain unsearched, disclosed.",
+    "semantic_class": "resin_historical_device_image",
+    "manual_note": "Resin Node base for the VIA VAB-820 ARM board, 2017 -- the oldest audit case. Historical device-image artefact, truncated search; flagged.",
+    "artefact_flag": true
+   },
+   {
+    "name": "puppet/continuous-delivery-for-puppet-enterprise",
+    "rank": 640,
+    "stratum": 2,
+    "verdict": "correct",
+    "reason": "puppet/continuous-delivery-for-puppet-enterprise (rank 640): latest platforms ['linux/amd64']; full tag table (110/110) contains no linux/arm64 image under any tag name; repo last updated 2021-09-01, pull_count 54975103.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Puppet CD image, latest from 2020, 110 tags. Vendor amd64-only; correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "tremolosecurity/openunison-k8s-html",
+    "rank": 7624,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "tremolosecurity/openunison-k8s-html (rank 7624): latest platforms ['linux/amd64']; full tag table (285/285) contains no linux/arm64 image under any tag name; repo last updated 2026-12-24, pull_count 338195.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Updated the day before fetch (2026-12-24), 285 tags including SBOM attestations, still amd64-only. Current gap, not staleness.",
+    "artefact_flag": false
+   },
+   {
+    "name": "nodesource/centos7",
+    "rank": 11534,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "nodesource/centos7 (rank 11534): latest platforms ['linux/amd64']; full tag table (135/135) contains no linux/arm64 image under any tag name; repo last updated 2016-10-04, pull_count 113692.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "NodeSource CentOS 7 base from 2016, 135 tags. Pre-multi-arch era; correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "pdftron/wv-loadbalancer",
+    "rank": 9671,
+    "stratum": 4,
+    "verdict": "correct_within_searched_tags",
+    "reason": "pdftron/wv-loadbalancer (rank 9671): latest linux/amd64-only; newest+oldest 2000 of 4112 tags searched contain no linux/arm64 image at all (any name); middle tags beyond the anonymous 1000-offset cap remain unsearched, disclosed.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "PDFTron load balancer, actively nightly-tagged in Dec 2026, 4,112 tags middle-truncated. Current amd64-only; correct within searched tags.",
+    "artefact_flag": false
+   },
+   {
+    "name": "chaitin/safeline-detector",
+    "rank": 8594,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "chaitin/safeline-detector (rank 8594): latest platforms ['linux/amd64']; full tag table (391/391) contains no linux/arm64 image under any tag name; repo last updated 2026-12-14, pull_count 309395.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "SafeLine WAF detector, updated Dec 2026, 391 tags, amd64-only. Current security-product gap; correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "yandex/clickhouse-test-coverage",
+    "rank": 14104,
+    "stratum": 4,
+    "verdict": "correct_within_searched_tags",
+    "reason": "yandex/clickhouse-test-coverage (rank 14104): latest linux/amd64-only; newest+oldest 2000 of 4857 tags searched contain no linux/arm64 image at all (any name); middle tags beyond the anonymous 1000-offset cap remain unsearched, disclosed.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "ClickHouse CI coverage image, thousands of commit tags, truncated. CI artefact amd64-only; correct within searched tags.",
+    "artefact_flag": false
+   },
+   {
+    "name": "pantsel/konga",
+    "rank": 747,
+    "stratum": 2,
+    "verdict": "correct",
+    "reason": "pantsel/konga (rank 747): latest platforms ['linux/amd64']; full tag table (38/38) contains no linux/arm64 image under any tag name; repo last updated 2020-05-28, pull_count 44818230.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Konga admin UI frozen in 2020, 38 tags. Legacy amd64-only; correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "blacklabelops/logrotate",
+    "rank": 639,
+    "stratum": 2,
+    "verdict": "correct",
+    "reason": "blacklabelops/logrotate (rank 639): latest platforms ['linux/amd64']; full tag table (7/7) contains no linux/arm64 image under any tag name; repo last updated 2019-02-18, pull_count 55223986.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "logrotate sidecar from 2019, 7 tags. Small utility amd64-only; correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "stackstorm/st2stream",
+    "rank": 2338,
+    "stratum": 3,
+    "verdict": "correct",
+    "reason": "stackstorm/st2stream (rank 2338): latest platforms ['linux/amd64']; full tag table (38/38) contains no linux/arm64 image under any tag name; repo last updated 2026-10-01, pull_count 5649548.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "StackStorm stream service, 38 tags, amd64-only. Correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "lsiobase/alpine.nginx",
+    "rank": 2723,
+    "stratum": 3,
+    "verdict": "correct",
+    "reason": "lsiobase/alpine.nginx (rank 2723): latest platforms ['linux/amd64']; full tag table (161/161) contains no linux/arm64 image under any tag name; repo last updated 2019-03-15, pull_count 4095889.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "LinuxServer.io base image from 2019 (pre-multi-arch LSIO era), 161 tags. Correct; LSIO's later multi-arch work lives in other repositories.",
+    "artefact_flag": false
+   },
+   {
+    "name": "aaionap/hbase",
+    "rank": 5905,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "aaionap/hbase (rank 5905): latest platforms ['linux/amd64']; full tag table (3/3) contains no linux/arm64 image under any tag name; repo last updated 2017-09-28, pull_count 647293.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "HBase image from 2017, 3 tags. Legacy amd64-only; correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "amd64/httpd",
+    "rank": 6075,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "amd64/httpd (rank 6075): latest platforms ['linux/amd64']; full tag table (208/208) contains no linux/arm64 image under any tag name; repo last updated 2026-12-19, pull_count 601496.",
+    "semantic_class": "arch_split_sibling_repo",
+    "manual_note": "Architecture-split sibling repository: the amd64 namespace publishes per-arch httpd images (arm64 counterpart under arm64v8/httpd). This repository is amd64-only by construction. Correct under the frozen definition, flagged: not a maintainer omission, and sibling-repo builds are out of scope.",
+    "artefact_flag": true
+   },
+   {
+    "name": "byxiaopeng/aria2-docker",
+    "rank": 13485,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "byxiaopeng/aria2-docker (rank 13485): latest platforms ['linux/amd64']; full tag table (1/1) contains no linux/arm64 image under any tag name; repo last updated 2021-09-03, pull_count 77330.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Single-tag aria2 image from 2021. Correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "ellerbrock/alpine-bash-git",
+    "rank": 7590,
+    "stratum": 4,
+    "verdict": "correct",
+    "reason": "ellerbrock/alpine-bash-git (rank 7590): latest platforms ['linux/amd64']; full tag table (1/1) contains no linux/arm64 image under any tag name; repo last updated 2019-10-15, pull_count 338214.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "Single-tag Alpine utility from 2019. Correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "v2tec/watchtower",
+    "rank": 37,
+    "stratum": 1,
+    "verdict": "correct",
+    "reason": "v2tec/watchtower (rank 37): latest platforms ['linux/amd64']; full tag table (22/22) contains no linux/arm64 image under any tag name; repo last updated 2018-03-02, pull_count 3376318198.",
+    "semantic_class": "armhf_only_separate_tags",
+    "manual_note": "Census-tier Watchtower (rank 37), frozen 2018. It does publish armhf-* tags -- 32-bit ARM, not linux/arm64 -- so no resolution under the definition. Flagged so readers do not mistake armhf presence for arm64 support.",
+    "artefact_flag": false
+   },
+   {
+    "name": "openshift/origin-pod",
+    "rank": 267,
+    "stratum": 2,
+    "verdict": "correct",
+    "reason": "openshift/origin-pod (rank 267): latest platforms ['linux/amd64']; full tag table (101/101) contains no linux/arm64 image under any tag name; repo last updated 2023-10-23, pull_count 208436122.",
+    "semantic_class": "ordinary_amd64_only",
+    "manual_note": "OpenShift origin-pod, latest from 2019, 101 tags. Legacy platform image amd64-only; correct.",
+    "artefact_flag": false
+   },
+   {
+    "name": "homeassistant/amd64-addon-duckdns",
+    "rank": 2929,
+    "stratum": 3,
+    "verdict": "correct",
+    "reason": "homeassistant/amd64-addon-duckdns (rank 2929): latest platforms ['linux/amd64']; full tag table (41/41) contains no linux/arm64 image under any tag name; repo last updated 2026-09-15, pull_count 3446892.",
+    "semantic_class": "arch_split_sibling_repo",
+    "manual_note": "Home Assistant add-on published per-architecture (amd64-addon-* vs aarch64-addon-* siblings). Amd64-only by construction; flagged as arch-split sibling, definition-correct.",
+    "artefact_flag": true
+   }
+  ]
+ },
+ "separate_tag_resolved": {
+  "n": 2,
+  "correct": 2,
+  "cases": [
+   {
+    "name": "datasense/redis",
+    "rank": 962,
+    "verdict": "correct",
+    "reason": "datasense/redis (rank 962): latest linux/amd64-only; separate tag(s) ['6.2.4-arm64'] carry an arm64/aarch64 token and their images[] contain linux/arm64, verified in cached tag payload."
+   },
+   {
+    "name": "adoptopenjdk/openjdk15-openj9",
+    "rank": 3867,
+    "verdict": "correct",
+    "reason": "adoptopenjdk/openjdk15-openj9 (rank 3867): latest linux/amd64-only; separate tag(s) ['aarch64-centos-jdk-15.0.2_7_openj9-0.24.0', 'aarch64-centos-jdk-15.0.2_7_openj9-0.24.0-slim', 'aarch64-centos-jdk15u-nightly'] carry an arm64/aarch64 token and their images[] contain linux/arm64, verified in cached tag payload."
+   }
+  ]
+ },
+ "audit_method": "R1 revision: the original per-case 'reason' strings were programmatic cached-payload rechecks (template-generated, as the R1 reviewer identified) and are retained only as the field-evidence record. Each of the 40 cases was then read individually by the revision agent (repository name/namespace, tag sample, dates, truncation and any-tag evidence from the cached payload) and given a semantic_class and a case-specific manual_note. Single annotator, disclosed; no second annotator.",
+ "semantic_class_counts": {
+  "ordinary_amd64_only": 32,
+  "resin_historical_device_image": 4,
+  "any_tag_arm64_version_tags": 1,
+  "arch_split_sibling_repo": 2,
+  "armhf_only_separate_tags": 1
+ },
+ "artefact_flagged": 6
+}

@@ -1,0 +1,17 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="arm-gap"
+version="0.1.0"
+description="Docker Hub linux/arm64 variant-gap measurement and triage CLI"
+requires-python=">=3.9"
+license={text="MIT"}
+dependencies=["requests"]
+[project.scripts]
+arm-gap="arm_gap.cli:main"
+[tool.setuptools.packages.find]
+where=["src"]
+[tool.pytest.ini_options]
+testpaths=["tests"]
+pythonpath=["src"]

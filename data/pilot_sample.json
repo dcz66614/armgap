@@ -1,0 +1,482 @@
+[
+ {
+  "rank": 11,
+  "name": "datadog/agent",
+  "namespace": "datadog",
+  "downloads": 11335412429,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-12-16T13:54:02.425808Z",
+  "versions_count": 3621,
+  "stratum": 1
+ },
+ {
+  "rank": 12,
+  "name": "library/ubuntu",
+  "namespace": "library",
+  "downloads": 10281495484,
+  "downloads_period": "total",
+  "latest_release_published_at": "2017-06-02T16:21:33.819495Z",
+  "versions_count": 776,
+  "stratum": 1
+ },
+ {
+  "rank": 22,
+  "name": "jenkins/jenkins",
+  "namespace": "jenkins",
+  "downloads": 5008848669,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-10-28T13:44:18.097692Z",
+  "versions_count": 4141,
+  "stratum": 1
+ },
+ {
+  "rank": 33,
+  "name": "gitlab/gitlab-runner",
+  "namespace": "gitlab",
+  "downloads": 3650599560,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-10-22T17:01:56.924985Z",
+  "versions_count": 3147,
+  "stratum": 1
+ },
+ {
+  "rank": 34,
+  "name": "library/traefik",
+  "namespace": "library",
+  "downloads": 3646679130,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-12-20T11:10:32.527546Z",
+  "versions_count": 2507,
+  "stratum": 1
+ },
+ {
+  "rank": 40,
+  "name": "bitnami/sealed-secrets-controller",
+  "namespace": "bitnami",
+  "downloads": 3132038821,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-10-26T12:51:43.733507Z",
+  "versions_count": 194,
+  "stratum": 1
+ },
+ {
+  "rank": 45,
+  "name": "library/openjdk",
+  "namespace": "library",
+  "downloads": 2619640838,
+  "downloads_period": "total",
+  "latest_release_published_at": "2022-11-16T09:08:31.654551Z",
+  "versions_count": 6022,
+  "stratum": 1
+ },
+ {
+  "rank": 51,
+  "name": "prom/prometheus",
+  "namespace": "prom",
+  "downloads": 2072865652,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-12-11T08:58:43.030465Z",
+  "versions_count": 442,
+  "stratum": 1
+ },
+ {
+  "rank": 75,
+  "name": "amazon/aws-efs-csi-driver",
+  "namespace": "amazon",
+  "downloads": 1281223920,
+  "downloads_period": "total",
+  "latest_release_published_at": "2025-01-08T17:59:54.536800Z",
+  "versions_count": 463,
+  "stratum": 1
+ },
+ {
+  "rank": 82,
+  "name": "library/centos",
+  "namespace": "library",
+  "downloads": 1188097476,
+  "downloads_period": "total",
+  "latest_release_published_at": "2021-09-15T18:38:33.753840Z",
+  "versions_count": 49,
+  "stratum": 1
+ },
+ {
+  "rank": 96,
+  "name": "linuxserver/tautulli",
+  "namespace": "linuxserver",
+  "downloads": 990264702,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-10-23T01:47:14.316535Z",
+  "versions_count": 3720,
+  "stratum": 1
+ },
+ {
+  "rank": 98,
+  "name": "linuxserver/ombi",
+  "namespace": "linuxserver",
+  "downloads": 973345591,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-08-30T00:35:20.907611Z",
+  "versions_count": 2892,
+  "stratum": 1
+ },
+ {
+  "rank": 101,
+  "name": "kong/kong-gateway",
+  "namespace": "kong",
+  "downloads": 928464948,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-11-30T05:52:33.363925Z",
+  "versions_count": 3330,
+  "stratum": 2
+ },
+ {
+  "rank": 193,
+  "name": "amir20/dozzle",
+  "namespace": "amir20",
+  "downloads": 350102593,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-10-05T16:50:03.815191Z",
+  "versions_count": 2901,
+  "stratum": 2
+ },
+ {
+  "rank": 349,
+  "name": "nicolargo/glances",
+  "namespace": "nicolargo",
+  "downloads": 130398833,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-10-11T14:54:57.768863Z",
+  "versions_count": 274,
+  "stratum": 2
+ },
+ {
+  "rank": 518,
+  "name": "atlassian/confluence-server",
+  "namespace": "atlassian",
+  "downloads": 74165544,
+  "downloads_period": "total",
+  "latest_release_published_at": "2024-01-20T18:56:05.355856Z",
+  "versions_count": 1425,
+  "stratum": 2
+ },
+ {
+  "rank": 532,
+  "name": "linuxserver/code-server",
+  "namespace": "linuxserver",
+  "downloads": 71754198,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-11-05T03:11:41.537269Z",
+  "versions_count": 2319,
+  "stratum": 2
+ },
+ {
+  "rank": 562,
+  "name": "linuxserver/wireguard",
+  "namespace": "linuxserver",
+  "downloads": 66802906,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-09-10T15:09:19.158285Z",
+  "versions_count": 1501,
+  "stratum": 2
+ },
+ {
+  "rank": 704,
+  "name": "bitnami/nats",
+  "namespace": "bitnami",
+  "downloads": 48022293,
+  "downloads_period": "total",
+  "latest_release_published_at": "2025-05-22T14:25:41.771997Z",
+  "versions_count": 1207,
+  "stratum": 2
+ },
+ {
+  "rank": 744,
+  "name": "netflixoss/metaflow_metadata_service",
+  "namespace": "netflixoss",
+  "downloads": 45149502,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-09-04T13:23:41.058823Z",
+  "versions_count": 96,
+  "stratum": 2
+ },
+ {
+  "rank": 822,
+  "name": "openshift/jenkins-slave-base-centos7",
+  "namespace": "openshift",
+  "downloads": 36659072,
+  "downloads_period": "total",
+  "latest_release_published_at": "2017-11-30T18:36:09.682601Z",
+  "versions_count": 7,
+  "stratum": 2
+ },
+ {
+  "rank": 879,
+  "name": "rancher/fluentd",
+  "namespace": "rancher",
+  "downloads": 32648834,
+  "downloads_period": "total",
+  "latest_release_published_at": "2021-11-16T18:11:43.129445Z",
+  "versions_count": 87,
+  "stratum": 2
+ },
+ {
+  "rank": 883,
+  "name": "mesosphere/marathon-lb",
+  "namespace": "mesosphere",
+  "downloads": 32368869,
+  "downloads_period": "total",
+  "latest_release_published_at": "2020-09-25T21:57:54.966199Z",
+  "versions_count": 88,
+  "stratum": 2
+ },
+ {
+  "rank": 909,
+  "name": "grafana/oncall",
+  "namespace": "grafana",
+  "downloads": 31266917,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-02-11T21:25:11.957539Z",
+  "versions_count": 521,
+  "stratum": 2
+ },
+ {
+  "rank": 1793,
+  "name": "paketobuildpacks/php",
+  "namespace": "paketobuildpacks",
+  "downloads": 9484608,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-11-13T05:08:41.268211Z",
+  "versions_count": 158,
+  "stratum": 3
+ },
+ {
+  "rank": 1805,
+  "name": "rancher/cis-operator",
+  "namespace": "rancher",
+  "downloads": 9405025,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-10-26T09:26:35.959056Z",
+  "versions_count": 430,
+  "stratum": 3
+ },
+ {
+  "rank": 1829,
+  "name": "grafana/agent-operator",
+  "namespace": "grafana",
+  "downloads": 9171727,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-03-03T07:54:49.806508Z",
+  "versions_count": 2830,
+  "stratum": 3
+ },
+ {
+  "rank": 2125,
+  "name": "library/notary",
+  "namespace": "library",
+  "downloads": 6776395,
+  "downloads_period": "total",
+  "latest_release_published_at": "2022-11-16T21:48:42.296109Z",
+  "versions_count": 18,
+  "stratum": 3
+ },
+ {
+  "rank": 2413,
+  "name": "openshift/origin-base",
+  "namespace": "openshift",
+  "downloads": 5270467,
+  "downloads_period": "total",
+  "latest_release_published_at": "2019-04-23T04:00:27.523526Z",
+  "versions_count": 30,
+  "stratum": 3
+ },
+ {
+  "rank": 2619,
+  "name": "geerlingguy/awx_task",
+  "namespace": "geerlingguy",
+  "downloads": 4399361,
+  "downloads_period": "total",
+  "latest_release_published_at": "2018-04-23T14:24:47.914849Z",
+  "versions_count": 4,
+  "stratum": 3
+ },
+ {
+  "rank": 2794,
+  "name": "mesosphere/cassandra",
+  "namespace": "mesosphere",
+  "downloads": 3834928,
+  "downloads_period": "total",
+  "latest_release_published_at": "2022-11-28T00:34:58.575011Z",
+  "versions_count": 733,
+  "stratum": 3
+ },
+ {
+  "rank": 2863,
+  "name": "shyim/shopware",
+  "namespace": "shyim",
+  "downloads": 3608920,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-01-14T07:25:20.269426Z",
+  "versions_count": 2733,
+  "stratum": 3
+ },
+ {
+  "rank": 3492,
+  "name": "cflondonservices/services-enablement-ci",
+  "namespace": "cflondonservices",
+  "downloads": 2236965,
+  "downloads_period": "total",
+  "latest_release_published_at": "2022-10-26T15:49:19.949924Z",
+  "versions_count": 1,
+  "stratum": 3
+ },
+ {
+  "rank": 3877,
+  "name": "airbyte/source-shopify",
+  "namespace": "airbyte",
+  "downloads": 1760896,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-09-17T17:28:11.413818Z",
+  "versions_count": 267,
+  "stratum": 3
+ },
+ {
+  "rank": 4140,
+  "name": "nimmis/spigot",
+  "namespace": "nimmis",
+  "downloads": 1515939,
+  "downloads_period": "total",
+  "latest_release_published_at": "2022-06-10T07:37:40.097833Z",
+  "versions_count": 1,
+  "stratum": 3
+ },
+ {
+  "rank": 4913,
+  "name": "plugins/s3-sync",
+  "namespace": "plugins",
+  "downloads": 1013760,
+  "downloads_period": "total",
+  "latest_release_published_at": "2018-08-15T18:41:34.590528Z",
+  "versions_count": 41,
+  "stratum": 3
+ },
+ {
+  "rank": 5204,
+  "name": "codercom/enterprise-jupyter",
+  "namespace": "codercom",
+  "downloads": 887127,
+  "downloads_period": "total",
+  "latest_release_published_at": "2023-03-14T00:44:43.530027Z",
+  "versions_count": 2,
+  "stratum": 4
+ },
+ {
+  "rank": 7925,
+  "name": "airbyte/source-freshdesk",
+  "namespace": "airbyte",
+  "downloads": 295104,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-11-17T04:28:11.490846Z",
+  "versions_count": 100,
+  "stratum": 4
+ },
+ {
+  "rank": 8021,
+  "name": "airbyte/source-gcs",
+  "namespace": "airbyte",
+  "downloads": 285217,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-10-27T04:38:37.099964Z",
+  "versions_count": 142,
+  "stratum": 4
+ },
+ {
+  "rank": 8973,
+  "name": "giantswarm/aws-operator",
+  "namespace": "giantswarm",
+  "downloads": 211294,
+  "downloads_period": "total",
+  "latest_release_published_at": "2024-04-02T13:02:05.778649Z",
+  "versions_count": 2202,
+  "stratum": 4
+ },
+ {
+  "rank": 9694,
+  "name": "broadinstitute/firecloud-tools",
+  "namespace": "broadinstitute",
+  "downloads": 172736,
+  "downloads_period": "total",
+  "latest_release_published_at": "2021-03-10T16:25:50.071243Z",
+  "versions_count": 4,
+  "stratum": 4
+ },
+ {
+  "rank": 9844,
+  "name": "eyalfirst/gcp-storage-emulator",
+  "namespace": "eyalfirst",
+  "downloads": 165992,
+  "downloads_period": "total",
+  "latest_release_published_at": "2025-11-13T04:36:23.334350Z",
+  "versions_count": 2,
+  "stratum": 4
+ },
+ {
+  "rank": 12412,
+  "name": "balenalib/jn30b-nano-ubuntu-python",
+  "namespace": "balenalib",
+  "downloads": 94228,
+  "downloads_period": "total",
+  "latest_release_published_at": "2023-04-05T05:13:31.595175Z",
+  "versions_count": 3053,
+  "stratum": 4
+ },
+ {
+  "rank": 13074,
+  "name": "droptica/php-apache",
+  "namespace": "droptica",
+  "downloads": 82857,
+  "downloads_period": "total",
+  "latest_release_published_at": "2026-09-11T05:03:30.427597Z",
+  "versions_count": 194,
+  "stratum": 4
+ },
+ {
+  "rank": 13435,
+  "name": "giantswarm/rbac-operator",
+  "namespace": "giantswarm",
+  "downloads": 78079,
+  "downloads_period": "total",
+  "latest_release_published_at": "2025-09-24T18:13:17.251086Z",
+  "versions_count": 2158,
+  "stratum": 4
+ },
+ {
+  "rank": 13913,
+  "name": "jtblin/kube2iam-amd64",
+  "namespace": "jtblin",
+  "downloads": 71566,
+  "downloads_period": "total",
+  "latest_release_published_at": "2022-09-29T06:54:45.737455Z",
+  "versions_count": 7,
+  "stratum": 4
+ },
+ {
+  "rank": 14452,
+  "name": "devopsalterdata/dotnet-22-custom",
+  "namespace": "devopsalterdata",
+  "downloads": 65040,
+  "downloads_period": "total",
+  "latest_release_published_at": "2024-12-06T15:01:16.519268Z",
+  "versions_count": 3,
+  "stratum": 4
+ },
+ {
+  "rank": 14691,
+  "name": "ongres/babelfish",
+  "namespace": "ongres",
+  "downloads": 62401,
+  "downloads_period": "total",
+  "latest_release_published_at": "2025-01-13T21:39:25.377482Z",
+  "versions_count": 210,
+  "stratum": 4
+ }
+]

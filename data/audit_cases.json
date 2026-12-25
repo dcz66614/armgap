@@ -1,0 +1,516 @@
+{
+ "truly_unresolved": [
+  {
+   "name": "centos/postgresql-10-centos8",
+   "rank": 606,
+   "stratum": 2,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 4,
+   "tags_count": 4,
+   "cache_file": "centos__postgresql-10-centos8.json"
+  },
+  {
+   "name": "philipssoftware/sonar-scanner",
+   "rank": 11082,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 56,
+   "tags_count": 56,
+   "cache_file": "philipssoftware__sonar-scanner.json"
+  },
+  {
+   "name": "oracleinanutshell/oracle-xe-11g",
+   "rank": 3593,
+   "stratum": 3,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 2,
+   "tags_count": 2,
+   "cache_file": "oracleinanutshell__oracle-xe-11g.json"
+  },
+  {
+   "name": "pingcap/debug-launcher",
+   "rank": 7412,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 97,
+   "tags_count": 97,
+   "cache_file": "pingcap__debug-launcher.json"
+  },
+  {
+   "name": "kylemanna/openvpn",
+   "rank": 81,
+   "stratum": 1,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 5,
+   "tags_count": 5,
+   "cache_file": "kylemanna__openvpn.json"
+  },
+  {
+   "name": "cilium/cc-grpc-demo",
+   "rank": 7182,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 4,
+   "tags_count": 4,
+   "cache_file": "cilium__cc-grpc-demo.json"
+  },
+  {
+   "name": "atlassian/bamboo-server",
+   "rank": 3849,
+   "stratum": 3,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 345,
+   "tags_count": 345,
+   "cache_file": "atlassian__bamboo-server.json"
+  },
+  {
+   "name": "splatform/eirinix-ssh",
+   "rank": 8522,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 4,
+   "tags_count": 4,
+   "cache_file": "splatform__eirinix-ssh.json"
+  },
+  {
+   "name": "a5huynh/oauth2_proxy",
+   "rank": 1474,
+   "stratum": 3,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 5,
+   "tags_count": 5,
+   "cache_file": "a5huynh__oauth2_proxy.json"
+  },
+  {
+   "name": "resin/kitra520-golang",
+   "rank": 10483,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 2000,
+   "tags_count": 11872,
+   "cache_file": "resin__kitra520-golang.json"
+  },
+  {
+   "name": "pennlinc/aslprep_build",
+   "rank": 13947,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 20,
+   "tags_count": 20,
+   "cache_file": "pennlinc__aslprep_build.json"
+  },
+  {
+   "name": "cyberark/dap-seedfetcher",
+   "rank": 3640,
+   "stratum": 3,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 150,
+   "tags_count": 150,
+   "cache_file": "cyberark__dap-seedfetcher.json"
+  },
+  {
+   "name": "resin/artik5-alpine-buildpack-deps",
+   "rank": 7711,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 2000,
+   "tags_count": 3773,
+   "cache_file": "resin__artik5-alpine-buildpack-deps.json"
+  },
+  {
+   "name": "atlassian/bitbucket-server",
+   "rank": 891,
+   "stratum": 2,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 2000,
+   "tags_count": 2082,
+   "cache_file": "atlassian__bitbucket-server.json"
+  },
+  {
+   "name": "binhex/arch-emby",
+   "rank": 3459,
+   "stratum": 3,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 176,
+   "tags_count": 176,
+   "cache_file": "binhex__arch-emby.json"
+  },
+  {
+   "name": "library/percona",
+   "rank": 244,
+   "stratum": 2,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 381,
+   "tags_count": 381,
+   "cache_file": "library__percona.json"
+  },
+  {
+   "name": "pivotalrabbitmq/packagecloud-package-resource",
+   "rank": 1672,
+   "stratum": 3,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 1,
+   "tags_count": 1,
+   "cache_file": "pivotalrabbitmq__packagecloud-package-resource.json"
+  },
+  {
+   "name": "cloudforet/console",
+   "rank": 14620,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 470,
+   "tags_count": 470,
+   "cache_file": "cloudforet__console.json"
+  },
+  {
+   "name": "demisto/threatconnect-sdk",
+   "rank": 11379,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 15,
+   "tags_count": 15,
+   "cache_file": "demisto__threatconnect-sdk.json"
+  },
+  {
+   "name": "resin/generic-aarch64-node",
+   "rank": 11444,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 2000,
+   "tags_count": 5644,
+   "cache_file": "resin__generic-aarch64-node.json"
+  },
+  {
+   "name": "frekele/wildfly",
+   "rank": 10764,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 151,
+   "tags_count": 151,
+   "cache_file": "frekele__wildfly.json"
+  },
+  {
+   "name": "opendatacube/datacube-index",
+   "rank": 3310,
+   "stratum": 3,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 98,
+   "tags_count": 98,
+   "cache_file": "opendatacube__datacube-index.json"
+  },
+  {
+   "name": "resin/vab820-quad-node",
+   "rank": 11250,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 2000,
+   "tags_count": 3988,
+   "cache_file": "resin__vab820-quad-node.json"
+  },
+  {
+   "name": "puppet/continuous-delivery-for-puppet-enterprise",
+   "rank": 640,
+   "stratum": 2,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 110,
+   "tags_count": 110,
+   "cache_file": "puppet__continuous-delivery-for-puppet-enterprise.json"
+  },
+  {
+   "name": "tremolosecurity/openunison-k8s-html",
+   "rank": 7624,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 285,
+   "tags_count": 285,
+   "cache_file": "tremolosecurity__openunison-k8s-html.json"
+  },
+  {
+   "name": "nodesource/centos7",
+   "rank": 11534,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 135,
+   "tags_count": 135,
+   "cache_file": "nodesource__centos7.json"
+  },
+  {
+   "name": "pdftron/wv-loadbalancer",
+   "rank": 9671,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 2000,
+   "tags_count": 4112,
+   "cache_file": "pdftron__wv-loadbalancer.json"
+  },
+  {
+   "name": "chaitin/safeline-detector",
+   "rank": 8594,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 391,
+   "tags_count": 391,
+   "cache_file": "chaitin__safeline-detector.json"
+  },
+  {
+   "name": "yandex/clickhouse-test-coverage",
+   "rank": 14104,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 2000,
+   "tags_count": 4857,
+   "cache_file": "yandex__clickhouse-test-coverage.json"
+  },
+  {
+   "name": "pantsel/konga",
+   "rank": 747,
+   "stratum": 2,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 38,
+   "tags_count": 38,
+   "cache_file": "pantsel__konga.json"
+  },
+  {
+   "name": "blacklabelops/logrotate",
+   "rank": 639,
+   "stratum": 2,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 7,
+   "tags_count": 7,
+   "cache_file": "blacklabelops__logrotate.json"
+  },
+  {
+   "name": "stackstorm/st2stream",
+   "rank": 2338,
+   "stratum": 3,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 38,
+   "tags_count": 38,
+   "cache_file": "stackstorm__st2stream.json"
+  },
+  {
+   "name": "lsiobase/alpine.nginx",
+   "rank": 2723,
+   "stratum": 3,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 161,
+   "tags_count": 161,
+   "cache_file": "lsiobase__alpine.nginx.json"
+  },
+  {
+   "name": "aaionap/hbase",
+   "rank": 5905,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 3,
+   "tags_count": 3,
+   "cache_file": "aaionap__hbase.json"
+  },
+  {
+   "name": "amd64/httpd",
+   "rank": 6075,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 208,
+   "tags_count": 208,
+   "cache_file": "amd64__httpd.json"
+  },
+  {
+   "name": "byxiaopeng/aria2-docker",
+   "rank": 13485,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 1,
+   "tags_count": 1,
+   "cache_file": "byxiaopeng__aria2-docker.json"
+  },
+  {
+   "name": "ellerbrock/alpine-bash-git",
+   "rank": 7590,
+   "stratum": 4,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 1,
+   "tags_count": 1,
+   "cache_file": "ellerbrock__alpine-bash-git.json"
+  },
+  {
+   "name": "v2tec/watchtower",
+   "rank": 37,
+   "stratum": 1,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 22,
+   "tags_count": 22,
+   "cache_file": "v2tec__watchtower.json"
+  },
+  {
+   "name": "openshift/origin-pod",
+   "rank": 267,
+   "stratum": 2,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 101,
+   "tags_count": 101,
+   "cache_file": "openshift__origin-pod.json"
+  },
+  {
+   "name": "homeassistant/amd64-addon-duckdns",
+   "rank": 2929,
+   "stratum": 3,
+   "platforms": [
+    "linux/amd64"
+   ],
+   "tags_searched": 41,
+   "tags_count": 41,
+   "cache_file": "homeassistant__amd64-addon-duckdns.json"
+  }
+ ],
+ "separate_tag_resolved": [
+  {
+   "name": "datasense/redis",
+   "rank": 962,
+   "tags": [
+    "6.2.4-arm64"
+   ],
+   "cache_file": "datasense__redis.json"
+  },
+  {
+   "name": "adoptopenjdk/openjdk15-openj9",
+   "rank": 3867,
+   "tags": [
+    "aarch64-centos-jdk-15.0.2_7_openj9-0.24.0",
+    "aarch64-centos-jdk-15.0.2_7_openj9-0.24.0-slim",
+    "aarch64-centos-jdk15u-nightly",
+    "aarch64-centos-jdk15u-nightly-slim",
+    "aarch64-centos-jre-15.0.2_7_openj9-0.24.0",
+    "aarch64-centos-jre15u-nightly",
+    "aarch64-debian-jdk-15.0.1_9_openj9-0.23.0",
+    "aarch64-debian-jdk-15.0.1_9_openj9-0.23.0-slim",
+    "aarch64-debian-jdk-15.0.2_7_openj9-0.24.0",
+    "aarch64-debian-jdk-15.0.2_7_openj9-0.24.0-slim",
+    "aarch64-debian-jdk15u-nightly",
+    "aarch64-debian-jdk15u-nightly-slim",
+    "aarch64-debian-jre-15.0.1_9_openj9-0.23.0",
+    "aarch64-debian-jre-15.0.2_7_openj9-0.24.0",
+    "aarch64-debian-jre15u-nightly",
+    "aarch64-debianslim-jdk-15.0.1_9_openj9-0.23.0",
+    "aarch64-debianslim-jdk-15.0.1_9_openj9-0.23.0-slim",
+    "aarch64-debianslim-jdk-15.0.2_7_openj9-0.24.0",
+    "aarch64-debianslim-jdk-15.0.2_7_openj9-0.24.0-slim",
+    "aarch64-debianslim-jdk15u-nightly",
+    "aarch64-debianslim-jdk15u-nightly-slim",
+    "aarch64-debianslim-jre-15.0.1_9_openj9-0.23.0",
+    "aarch64-debianslim-jre-15.0.2_7_openj9-0.24.0",
+    "aarch64-debianslim-jre15u-nightly",
+    "aarch64-leap-jdk-15.0.2_7_openj9-0.24.0",
+    "aarch64-leap-jdk15u-nightly",
+    "aarch64-leap-jre-15.0.2_7_openj9-0.24.0",
+    "aarch64-leap-jre15u-nightly",
+    "aarch64-tumbleweed-jdk-15.0.1_9_openj9-0.23.0",
+    "aarch64-tumbleweed-jdk-15.0.2_7_openj9-0.24.0",
+    "aarch64-tumbleweed-jdk15u-nightly",
+    "aarch64-tumbleweed-jre-15.0.1_9_openj9-0.23.0",
+    "aarch64-tumbleweed-jre-15.0.2_7_openj9-0.24.0",
+    "aarch64-tumbleweed-jre15u-nightly",
+    "aarch64-ubi-jdk-15.0.1_9_openj9-0.23.0",
+    "aarch64-ubi-jdk-15.0.1_9_openj9-0.23.0-slim",
+    "aarch64-ubi-jdk-15.0.2_7_openj9-0.24.0",
+    "aarch64-ubi-jdk-15.0.2_7_openj9-0.24.0-slim",
+    "aarch64-ubi-jdk15u-nightly",
+    "aarch64-ubi-jdk15u-nightly-slim",
+    "aarch64-ubi-jre-15.0.1_9_openj9-0.23.0",
+    "aarch64-ubi-jre-15.0.2_7_openj9-0.24.0",
+    "aarch64-ubi-jre15u-nightly",
+    "aarch64-ubi-minimal-jdk-15.0.1_9_openj9-0.23.0",
+    "aarch64-ubi-minimal-jdk-15.0.2_7_openj9-0.24.0",
+    "aarch64-ubi-minimal-jdk15u-nightly",
+    "aarch64-ubi-minimal-jre-15.0.1_9_openj9-0.23.0",
+    "aarch64-ubi-minimal-jre-15.0.2_7_openj9-0.24.0",
+    "aarch64-ubi-minimal-jre15u-nightly",
+    "aarch64-ubuntu-jdk-15.0.2_7_openj9-0.24.0",
+    "aarch64-ubuntu-jdk-15.0.2_7_openj9-0.24.0-slim",
+    "aarch64-ubuntu-jdk15u-nightly",
+    "aarch64-ubuntu-jdk15u-nightly-slim",
+    "aarch64-ubuntu-jre-15.0.2_7_openj9-0.24.0",
+    "aarch64-ubuntu-jre15u-nightly"
+   ],
+   "cache_file": "adoptopenjdk__openjdk15-openj9.json"
+  }
+ ]
+}

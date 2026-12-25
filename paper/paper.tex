@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath}
+\usepackage[hyphens]{url}
+\usepackage[breaklinks=true]{hyperref}
+\makeatletter\g@addto@macro\UrlBreaks{\UrlOrds}\makeatother
+\emergencystretch=3em
+\title{ArmGap: Measuring the Public linux/arm64 Variant Gap\\among Head Docker Hub Images}
+\author{P076 ArmGap}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When an arm64 host pulls a Docker image, the registry serves the variant
+matching its platform from the tag's manifest list; if no linux/arm64
+variant was published, the pull fails or falls back to emulation.
+Advocacy writing claims 87\% of top-500 Docker Hub images ship arm64
+variants, without a disclosed method. We measure the public variant gap
+with anti-inflation dissolution on a preregistered stratified sample of
+550 repositories from the 15,000 most-downloaded on Docker Hub
+(ecosyste.ms ranking; census of ranks 1--100, 150 each from 101--1000,
+1001--5000 and 5001--15000; seed 20261224; fetched 24 December 2026).
+A repository is \emph{truly-unresolved} when its \texttt{latest} tag has
+linux/amd64, no linux/arm64, and no separate arm64/aarch64 tag actually
+containing a linux/arm64 image. The frame-weighted truly-unresolved
+rate is 36.7\% (36.67\%, stratified finite-population-correction 95\%
+CI 31.09--42.25\%). Only 30.23\% publish linux/arm64 in
+\texttt{latest}; 25.04\% publish no \texttt{latest} tag at all and
+7.84\% publish a \texttt{latest} without linux/amd64, both kept out of
+the headline; separate-tag resolution is near-empty (0.22\%, 2/550), so
+the raw amd64-only rate (36.89\%) barely differs. We claim nothing
+about whether an image can run on arm64 via emulation or self-building.
+\end{abstract}
+
+\section{Introduction}
+Multi-platform images package one variant per platform behind a single
+tag; the client selects the matching platform from the manifest list
+\cite{docker-multi,docker-imagetools}. Arm64 hosts are now common in
+cloud and edge deployments, so whether head images publish a
+linux/arm64 variant is a practical compatibility question. The
+available numbers are weak: a 2021 study of roughly 11,000 Hub images
+measured hardware-feature support and architecture shares in an
+unweighted sample \cite{gkikopoulos}; a 2026 check of 32 hand-picked
+references found 29 declaring arm64, with the authors noting this does
+not describe all Docker images \cite{turingpi}; and an advocacy post
+asserts 87\% of top-500 images ship arm64 variants with no disclosed
+frame, date or tag definition \cite{johal87}. None estimates the gap
+over a download-rank frame, and the last invites inflation in both
+directions: counting only images that publish a \texttt{latest} tag,
+or counting an arm64-named tag without checking its contents.
+
+We therefore freeze definitions before the main fetch (after a
+disclosed pilot), dissolve the obvious alternative explanations, and
+report every category. The contribution is a dated, reproducible
+measurement plus a triage CLI (\texttt{arm-gap}) implementing exactly
+the measured definitions. It is not a claim of first-ever measurement,
+nor of image unusability.
+
+\section{Method}
+\textbf{Frame and sample.} The frame is the ecosyste.ms packages API
+for registry \texttt{hub.docker.com}, sorted by total downloads
+descending, per\_page=100, pages 1--150: the top 15,000 repositories,
+fetched 24 December 2026. Rank 1 is \texttt{stakater/reloader}
+(24,217,847,641 downloads), rank 15,000 is \texttt{amd64/swipl}
+(59,340); 177 names are in the official \texttt{library} namespace.
+The frame is ecosyste.ms's ranking, not Docker Hub's own ordering.
+The preregistered sample is $n=550$: census of ranks 1--100 and simple
+random samples of 150 from each of 101--1000, 1001--5000 and
+5001--15000 (seed 20261224). A pilot of 48 (12 per stratum, seed
+20261225) preceded the specification freeze: 23 has-arm64, 15
+truly-unresolved, 9 no-latest-tag, 1 no-linux-amd64, 0 separate-tag,
+0 fetch errors, confirming a non-degenerate estimand and API
+reachability. Pilot rows are not in the main estimate.
+
+\textbf{Data.} Per repository we query the Docker Hub API v2:
+repository metadata (pull\_count, star\_count, last\_updated; official
+is defined as namespace \texttt{library}, as the payload has no
+is\_official field), \texttt{tags/latest} (images[] with
+os/architecture/variant), and, only when \texttt{latest} is raw
+amd64-only, the tag list (page\_size=100, newest first). Requests are
+spaced 0.55s ($\le$2 req/s); an HTTP 429 would stop the run (none
+occurred). Raw payloads are cached; snapshot rows carry cache SHA-256
+hashes for offline replay. Anonymous tag pagination caps the offset
+at 1,000 (HTTP 403 beyond, verified live); truncated repositories
+additionally received an oldest-1,000 search (specification
+Appendix~A).
+
+\textbf{Definitions.} unknown/unknown attestation entries are ignored;
+linux/arm64/v8 counts as arm64; linux/arm/v7 does not. \emph{Raw
+amd64-only} (the baseline identity check) is: \texttt{latest} has
+linux/amd64 and no linux/arm64. \emph{Separate-tag resolution}
+requires a non-\texttt{latest} tag whose name carries an
+arm64/aarch64/arm64v8 token \emph{and} whose images actually contain
+linux/arm64; name-only matches do not resolve.
+\emph{Truly-unresolved} is raw amd64-only without separate-tag
+resolution. \texttt{has\_arm64\_latest}, \texttt{no\_latest\_tag}
+(404 on \texttt{tags/latest}), \texttt{no\_linux\_amd64} and
+\texttt{fetch\_error} are separate categories, never folded into the
+headline. \texttt{no\_linux\_amd64} itself mixes two unlike things,
+split in the summary and below: explicit non-amd64 platforms, and
+empty/unknown platform metadata (blank os/architecture in
+\texttt{images[]}). The baseline
+is the Hub tags API field identity check, stated as such; there is no
+docker/buildx on the measurement VM, so no
+\texttt{buildx imagetools} reproduction is claimed \cite{docker-imagetools}.
+
+\textbf{Estimation.} The headline is the frame-weighted stratified
+proportion with finite-population-correction variance; the census
+stratum carries no sampling error. Composition of the
+truly-unresolved set uses a domain ratio estimator, frame-weighted,
+with sample $n$ reported; unweighted composition is a design artefact
+and is not narrated. Percentages are computed directly from $k/n$.
+
+\section{Results}
+Counts in the sample ($n=550$, fetch errors 0): has\_arm64\_latest
+242, truly-unresolved 145, no\_latest\_tag 130, no\_linux\_amd64 31,
+separate\_tag\_resolved 2. Frame-weighted: truly-unresolved 36.67\%
+(95\% CI 31.09--42.25\%), has\_arm64\_latest 30.23\%
+(25.16--35.29\%), no\_latest\_tag 25.04\% (20.09--30.00\%),
+no\_linux\_amd64 7.84\% (4.67--11.01\%), separate\_tag\_resolved
+0.22\% (0.00--0.57\%). The unweighted truly-unresolved share,
+145/550 = 26.36\%, is secondary; it under-weights the long tail where
+the gap concentrates.
+
+By stratum, truly-unresolved rises from 8/100 (8.0\%, census) through
+31/150 (20.67\%) and 44/150 (29.33\%) to 62/150 (41.33\%), while
+has\_arm64\_latest falls from 72/100 to 38/150 (Figure~1). Even in
+the census tier, only 72\% publish linux/arm64 in \texttt{latest} and
+19/100 publish no \texttt{latest} at all; the advocacy figure of 87\%
+arm64 among top images \cite{johal87} does not reconcile with either
+tier under any of our definitions, though its undisclosed method
+prevents a like-for-like refutation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig1_strata.pdf}
+\caption{linux/arm64 variant status by download-rank stratum
+($n=550$; census stratum has no sampling error).
+\texttt{no\_linux\_amd64} (7.84\% weighted) is omitted, so the four
+plotted lines do not sum to 100\%.}
+\end{figure}
+
+\textbf{Separate-tag dissolution is near-empty.} Only 2/550
+repositories resolve via a separate arm64/aarch64 tag
+(\texttt{datasense/redis} via \texttt{6.2.4-arm64};
+\texttt{adoptopenjdk/openjdk15-openj9} via \texttt{aarch64-*} tags).
+The raw amd64-only rate, 36.89\% (31.30--42.47\%), therefore barely
+exceeds the headline. This negative result matters for tooling:
+checking \texttt{latest} alone misses almost nothing that an
+arm-token tag would have rescued; arm64 support, when present, is
+almost always in \texttt{latest}.
+
+\textbf{The no-latest-tag category is large.} A quarter of the frame
+weight (25.04\%; 130/550 sample) publishes no \texttt{latest} tag, so
+any ``latest-tag arm64 share'' silently drops them. We neither count
+them as gap nor as covered: many may be multi-arch under version
+tags, which this design does not measure. Twenty of the 130 also
+return 404 on repository metadata (23/550 overall), indicating frame
+staleness; categories are kept by tag evidence and the staleness is
+disclosed rather than cleaned post hoc.
+
+\textbf{Inside no-linux-amd64.} The 7.84\% weighted
+\texttt{no\_linux\_amd64} category (31/550) is not ``windows-only,
+arm-only, 386-only'': only 17/550 publish explicit non-amd64
+platforms (5.55\% weighted; linux/arm/v7 $\times$7, linux/ppc64le
+$\times$5, linux/s390x $\times$3, windows/amd64 $\times$1,
+linux/386 $\times$1), while 14/550 (45.2\% of the category sample;
+2.29\% weighted, 95\% CI 0.65--3.93\%) publish empty/unknown
+platform metadata -- blank os/architecture entries, so no platform
+can be read off at all. That subgroup includes the census tier's
+only such case, \texttt{amazon/amazon-ecs-agent} (rank 76), whose
+\texttt{latest} images carry empty architecture fields while the
+repository maintains arch-specific tags. Empty metadata is a
+metadata-quality finding, not evidence about which architectures
+exist; it stays out of the headline either way, but it must not be
+narrated as explicit non-amd64 support.
+
+\textbf{Official versus community.} In the sample, official
+(\texttt{library}) repositories number 41: 35 has\_arm64\_latest, 5
+no\_latest\_tag, 1 truly-unresolved (\texttt{library/percona}).
+Community repositories number 509, with 144 truly-unresolved
+(28.29\% of the community sample). Official images being mostly
+multi-arch is a constructive gradient; frame-weighted, 99.89\% of the
+truly-unresolved set is community (sample $n=144$).
+
+\textbf{Composition.} Frame-weighted, the truly-unresolved set
+(estimated 5,500.7 repositories) is concentrated at low pull counts:
+$\le$1M pulls 75.63\% (sample $n=63$), 1--10M 16.48\% ($n=34$),
+10--100M 6.44\% ($n=28$), 100M--1B 1.11\% ($n=11$), $>$1B 0.13\%
+($n=7$), unknown pull count 0.22\% ($n=2$; sample $n$ sums to 145)
+(Figure~2). By repository last update, 22.11\% ($n=31$) were
+updated in 2026, while 2016--2019 updates together account for
+40.18\% ($n=51$): the gap is partly stale images, partly current
+ones. By amd64 image size, 50--200MiB is 34.33\% ($n=50$) and
+200MiB--1GB is 38.18\% ($n=52$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig2_composition.pdf}
+\caption{Truly-unresolved composition by Hub pull\_count band,
+frame-weighted (sample $n$ in labels).}
+\end{figure}
+
+\textbf{Sensitivity and audit.} Five of 145 truly-unresolved
+repositories publish linux/arm64 under non-token tags (multi-arch
+version tags while \texttt{latest} is amd64-only, e.g.\
+\texttt{amazon/aws-efs-csi-driver}, \texttt{redash/redash},
+\texttt{cloudforet/console}). Counting any-tag arm64 as resolution
+would give 35.56\% (30.01--41.11\%) instead of 36.67\%; the frozen
+token rule is retained for the headline and the bound reported.
+Of 28 truly-unresolved repositories initially truncated at 1,000
+tags, the oldest-1,000 supplement fully covered 6 (all remained
+truly-unresolved; 0 reclassified) and 22 remain middle-truncated
+(names and counts in the summary). The audit needs an honest label:
+the original per-case reasons were programmatic cached-payload
+rechecks, not manual judgement. In revision, each of the random 40
+truly-unresolved cases was read individually and semantically
+classified (single annotator, disclosed; case notes in the
+summary): 32 ordinary amd64-only, 2 architecture-split sibling
+repositories (\texttt{amd64/httpd},
+\texttt{homeassistant/amd64-addon-duckdns} -- amd64-only by
+construction), 4 historical Resin device images (e.g.
+\texttt{resin/generic-aarch64-node}, whose name targets aarch64
+while its \texttt{latest} metadata reads linux/amd64 -- a
+cross-build metadata artefact), 1 any-tag case (above) and 1
+armhf-only case (\texttt{v2tec/watchtower}). No case is
+misclassified under the frozen field definitions (32 correct on the
+full tag table, 7 within searched tags, 1 correct-per-spec
+flagged; both separate-tag cases correct), but 6/40 are artefacts
+of repository organisation or historical metadata, not maintainer
+omissions. Whole-sample name-pattern counts: \texttt{resin/*} is
+16/145 truly-unresolved (17.21\% of the frame-weighted
+truly-unresolved set; 12 of the 22 still-truncated) and
+arch-split name patterns are 4/145 (4.12\% weighted). These are
+disclosed, not subtracted: the headline is an API-field gap, and
+namespace membership alone does not prove every such case is an
+artefact. Frame downloads versus Hub
+pull\_count differ by a median 0.24\% ($n=527$), maximum 595.91\%
+(\texttt{supabase/pg\_prove}); the ranking is ecosyste.ms's and is
+stated as such.
+
+\section{The arm-gap CLI}
+\texttt{arm-gap <image>[:tag]} applies the frozen definitions to one
+repository and tag: an image-reference tag is honoured (never
+silently replaced by \texttt{latest}), a conflicting \texttt{--tag}
+or a digest reference is an explicit error, and non-\texttt{latest}
+queries report \texttt{has\_arm64\_in\_queried\_tag} /
+\texttt{no\_queried\_tag} rather than reusing latest-tag category
+names. Exit 1 iff truly-unresolved, 2 on fetch error or 429, 0
+otherwise; a failed tag search is exit 2, while the known anonymous
+pagination cap is reported as truncation in \texttt{--json}
+(\texttt{tags\_truncated}, \texttt{tags\_error\_status},
+\texttt{tags\_pagination\_capped}). One disclosed difference from
+the measurement: repository-and-tag both 404 is CLI
+\texttt{fetch\_error} (a named repository that does not exist),
+whereas the frame measurement keeps that evidence as
+\texttt{no\_latest\_tag} (20/130 cases) because frame entries are
+known-stale; the JSON output carries both readings. Boundary
+behaviour (arm64/v8 variants, unknown/unknown attestations,
+empty platform metadata, windows-only, no-latest, name-lying arm
+tags, image:tag parsing, tag-search failure, 429) is unit-tested
+(22 tests). The CLI is the
+measured field check packaged for triage, in the spirit of
+single-image guidance \cite{arm-learning}; it is not a manifest
+inspector and does not pull images.
+
+\section{Limitations}
+The frame is one ranking on one day (24 December 2026) and contains
+stale entries. The definition is \texttt{latest}-centric: the 25.04\%
+no-latest-tag weight is unclassified for arm64, and version-tag
+multi-arch support behind an amd64-only \texttt{latest} is bounded
+but not dissolved. Tag search is bounded by the anonymous pagination
+cap and by the arm-token rule. The headline counts
+architecture-split sibling repositories and historical Resin
+device images whose metadata reads linux/amd64 (audit: 6/40
+flagged; whole-sample name patterns in the summary); it is a
+public API-field gap, not a count of maintainer omissions. The
+audit is single-annotator, and its field recheck is programmatic;
+only the semantic classification is manual. We do
+not measure private repositories, other registries, arm64 builds
+under different repository names, or runtime behaviour under
+emulation.
+
+\section{Conclusion}
+Among the 15,000 most-downloaded Docker Hub repositories, an
+estimated 36.7\% publish a linux/amd64 \texttt{latest} with no public
+linux/arm64 variant in \texttt{latest} or in an arm64/aarch64 tag;
+30.2\% publish linux/arm64 in \texttt{latest}, 25.0\% publish no
+\texttt{latest} at all, and separate arm tags rescue almost nothing
+(0.22\%). The gap concentrates in the long tail and in community
+images, but is present even in the census tier (8/100). For arm64
+adopters, the practical check remains per-image; \texttt{arm-gap}
+automates exactly that check.
+
+\begin{thebibliography}{9}
+\bibitem{gkikopoulos} P.~Gkikopoulos, V.~Schiavoni and J.~Spillner,
+Analysis and Improvement of Heterogeneous Hardware Support in Docker
+Images, DAIS 2021, arXiv:2105.02606.
+\url{https://arxiv.org/pdf/2105.02606} (read 2026-12-24).
+\bibitem{turingpi} Turing Pi, ARM64 Docker Compatibility: 32 Images
+Checked (2026). \url{https://turingpi.com/arm64-docker-compatibility/}
+(read 2026-12-24).
+\bibitem{johal87} johal.in, Hot Take: You Should Run Kubernetes 1.34
+on ARM64 Graviton4 (87\% top-500 arm64 claim, method undisclosed,
+unverified). \url{https://johal.in/hot-take-you-run-kubernetes-134-arm64-graviton4}
+(read 2026-12-24).
+\bibitem{docker-multi} Docker Docs, Multi-platform builds.
+\url{https://docs.docker.com/build/building/multi-platform/}
+(read 2026-12-24).
+\bibitem{docker-imagetools} Docker Docs, docker buildx imagetools.
+\url{https://docs.docker.com/reference/cli/docker/buildx/imagetools/}
+(read 2026-12-24).
+\bibitem{arm-learning} Arm Learning Paths, Check container images for
+multi-architecture support.
+\url{https://learn.arm.com/learning-paths/cross-platform/docker/check-images/}
+(read 2026-12-24).
+\end{thebibliography}
+\end{document}
